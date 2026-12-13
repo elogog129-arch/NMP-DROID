@@ -10,8 +10,12 @@ import android.net.Uri
 import android.os.Bundle
 import android.view.GestureDetector
 import android.view.MotionEvent
+import android.view.View
 import android.view.WindowManager
+import android.widget.ImageButton
+import android.widget.TextView
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.annotation.OptIn
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
@@ -21,6 +25,7 @@ import androidx.media3.common.MediaItem
 import androidx.media3.common.MediaMetadata
 import androidx.media3.common.MimeTypes
 import androidx.media3.common.Player
+import androidx.media3.common.util.UnstableApi
 import androidx.media3.session.MediaController
 import androidx.media3.session.SessionToken
 import androidx.recyclerview.widget.LinearLayoutManager
@@ -33,6 +38,7 @@ import com.nmp.droid.databinding.SheetQueueBinding
 import com.nmp.droid.ui.QueueSheetAdapter
 import java.util.concurrent.Future
 
+@OptIn(UnstableApi::class)
 class PlayerActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityPlayerBinding
@@ -50,6 +56,15 @@ class PlayerActivity : AppCompatActivity() {
     private var pendingSeekTargetMs = 0L
 
     private val gestureTracker = GestureTracker()
+
+    private val speedButton: TextView
+        get() = binding.playerView.findViewById(R.id.speed_button)
+    private val loopButton: ImageButton
+        get() = binding.playerView.findViewById(R.id.loop_button)
+    private val queueButton: ImageButton
+        get() = binding.playerView.findViewById(R.id.queue_button)
+    private val subtitleButton: ImageButton
+        get() = binding.playerView.findViewById(R.id.subtitle_button)
 
     companion object {
         const val EXTRA_START_INDEX = "start_index"
@@ -88,10 +103,10 @@ class PlayerActivity : AppCompatActivity() {
         binding.playerView.gestureHandler = { event -> handleGesture(event) }
         binding.osdText.visibility = View.INVISIBLE
 
-        binding.speedButton.setOnClickListener { cycleSpeed() }
-        binding.loopButton.setOnClickListener { cycleLoopMode() }
-        binding.queueButton.setOnClickListener { showQueueSheet() }
-        binding.subtitleButton.setOnClickListener { openSubtitleLauncher.launch(SUBTITLE_MIMES) }
+        speedButton.setOnClickListener { cycleSpeed() }
+        loopButton.setOnClickListener { cycleLoopMode() }
+        queueButton.setOnClickListener { showQueueSheet() }
+        subtitleButton.setOnClickListener { openSubtitleLauncher.launch(SUBTITLE_MIMES) }
 
         connectController(intent)
     }
@@ -242,7 +257,7 @@ class PlayerActivity : AppCompatActivity() {
         override fun onDown(e: MotionEvent): Boolean = true
 
         override fun onSingleTapConfirmed(e: MotionEvent): Boolean {
-            if (binding.playerView.isControllerVisible) {
+            if (binding.playerView.isControllerFullyVisible) {
                 binding.playerView.hideController()
             } else {
                 binding.playerView.showController()
@@ -379,7 +394,7 @@ class PlayerActivity : AppCompatActivity() {
 
     private fun updateSpeedLabel() {
         val speed = controller?.playbackParameters?.speed ?: 1f
-        binding.speedButton.text = getString(R.string.speed_format, speed)
+        speedButton.text = getString(R.string.speed_format, speed)
     }
 
     private fun cycleLoopMode() {
@@ -404,7 +419,7 @@ class PlayerActivity : AppCompatActivity() {
 
     private fun updateLoopLabel() {
         val player = controller ?: return
-        binding.loopButton.setImageResource(
+        loopButton.setImageResource(
             when (player.repeatMode) {
                 Player.REPEAT_MODE_ALL -> R.drawable.ic_repeat_all
                 Player.REPEAT_MODE_ONE -> R.drawable.ic_repeat_one
