@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <item
+        android:id="@+id/action_add_files"
+        android:title="@string/add_files"
+        app:showAsAction="never" />
+
+    <item
+        android:id="@+id/action_add_folder"
+        android:title="@string/add_folder"
+        app:showAsAction="never" />
+
+    <item
+        android:id="@+id/action_clear_queue"
+        android:title="@string/clear_queue"
+        app:showAsAction="never" />
+</menu>

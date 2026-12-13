@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">NMP Droid</string>
+    <string name="library">Library</string>
+    <string name="queue">Queue</string>
+    <string name="play">Play</string>
+    <string name="play_now">Play now</string>
+    <string name="next">Next</string>
+    <string name="previous">Previous</string>
+    <string name="loop">Loop mode</string>
+    <string name="loop_off">Loop off</string>
+    <string name="loop_all">Loop all</string>
+    <string name="loop_one">Loop one</string>
+    <string name="queue_empty">Queue is empty. Add files or a folder from the menu.</string>
+    <string name="queue_empty_hint">Add something to the queue first</string>
+    <string name="remove_from_queue">Remove from queue</string>
+    <string name="added_to_queue">Added %1$d item(s) to queue</string>
+    <string name="folder_empty">No playable media found in that folder</string>
+    <string name="add_files">Add files</string>
+    <string name="add_folder">Add folder</string>
+    <string name="clear_queue">Clear queue</string>
+    <string name="permission_rationale">Media access is needed to list your videos and music. You can also add files or folders manually from the menu.</string>
+    <string name="grant_access">Grant access</string>
+    <string name="kind_video">Video</string>
+    <string name="kind_audio">Audio</string>
+    <string name="video_duration">Video • %1$s</string>
+    <string name="audio_duration">Audio • %1$s</string>
+    <string name="speed_format">%1$.2fx</string>
+    <string name="speed_boost">2.00x</string>
+    <string name="seek_osd">%1$s %2$s</string>
+    <string name="brightness_osd">Brightness %1$d%%</string>
+    <string name="volume_osd">Volume %1$d%%</string>
+    <string name="load_subtitles">Load subtitles</string>
+    <string name="subtitle_loaded">Subtitles loaded</string>
+    <string name="subtitle_language">und</string>
+</resources>
