@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="app_background">#0E0E10</color>
+    <color name="surface_dark">#17171A</color>
+    <color name="osd_text">#EDEDF0</color>
+    <color name="osd_accent">#4FC3F7</color>
+    <color name="controller_scrim">#B3000000</color>
+    <color name="controller_dim">#8A8A8F</color>
+    <color name="sheet_background">#1C1C20</color>
+    <color name="ic_launcher_background">#0E0E10</color>
+</resources>
