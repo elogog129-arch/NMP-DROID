@@ -208,7 +208,8 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun Uri.toEntry(): MediaEntry {
-        val isVideo = type?.startsWith("video/") ?: guessVideoFromPath(path)
+        val isVideo = contentResolver.getType(this)?.startsWith("video/")
+            ?: guessVideoFromPath(path)
         return MediaEntry(
             uri = toString(),
             title = MediaEntry.titleFromUri(toString()),
